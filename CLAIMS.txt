@@ -1,0 +1,15 @@
+CLAIM 1 [unverified]:
+For two-layer linear networks trained on single-index targets, Theorem 5.3 gives exact closed-form test-loss expressions after one and two gradient steps, with the one-step loss containing linear signal-alignment terms plus quadratic/interaction over-updating terms, and the two-step loss exhibiting higher-order dependence on the product η₁η₂ of the two layers' learning rates.
+
+CLAIM 2 [unverified]:
+Corollary 5.4 shows that for a learning-rate budget η₁+η₂=2h^α with 1<α≤3/2, symmetric learning rates η₁=η₂=h^α are suboptimal after one gradient step but become locally optimal after two steps in sufficiently wide two-layer networks.
+
+CLAIM 3 [unverified]:
+For three-layer linear networks, Theorem 5.5 derives analogous one- and two-step test-loss formulas under a critical learning-rate scaling η₁,η₂≤O(h), a stricter regime than the O(h√h) scaling used for two-layer networks.
+
+CLAIM 4 [unverified]:
+Corollary 5.6 demonstrates a similar transition from asymmetric to balanced optimal learning rates in three-layer networks for 0<α≤2/3.
+
+CLAIM 5 [unverified]:
+Proposition 5.1 decomposes each layer's gradient as G_ℓ^t = B_ℓ^t - A_ℓ^t, where A terms capture data-aligned components and B terms capture self-interaction effects that are suppressed by a factor of 1/(√h - 1) below the critical learning-rate threshold.
+

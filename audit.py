@@ -9,6 +9,21 @@ SEED = 20260725
 rng_global = np.random.default_rng(SEED)
 
 
+def fit_decay_exponent(h_list, gaps):
+    """Slope of log(gap) vs log(h). Lemma 5.2 predicts about -1 for one step, -0.5 for two.
+
+    Returns None when the data cannot support a fit rather than returning a number that looks
+    like a measurement: a gap of exactly 0 is below the Monte Carlo floor, not a small gap, and
+    logging it would manufacture a slope.
+    """
+    import numpy as _np
+    pts = [(h, g) for h, g in zip(h_list, gaps) if g > 0]
+    if len(pts) < 3:
+        return None
+    x = _np.log([h for h, _ in pts]); y = _np.log([g for _, g in pts])
+    return float(_np.polyfit(x, y, 1)[0])
+
+
 def rand_orthogonal(h, rng):
     """Haar-uniform orthogonal h x h matrix via QR + sign correction."""
     A = rng.standard_normal((h, h))
@@ -88,7 +103,7 @@ def claim1():
     print("Limit check eta=0:", two_layer_theory_L1(0, 0, 137), two_layer_theory_L2(0, 0, 137),
           "(both should equal 1+1/137 =", 1+1/137, ")")
     rng = np.random.default_rng(SEED+1)
-    h_list = [50, 100, 200]
+    h_list = [50, 100, 200, 400, 800]
     trials = {50: 400, 100: 200, 200: 80}
     print(f"{'h':>5} {'e1':>6} {'e2':>6} {'L1_th':>10} {'L1_sig(mc)':>12} {'L1_true(mc)':>12} {'L2_th':>10} {'L2_sig(mc)':>12} {'L2_true(mc)':>12}")
     gap1_true, gap2_true = [], []
@@ -105,6 +120,9 @@ def claim1():
           "-- should shrink as h grows (Lemma 5.2 ~ O(h^-1))")
     print("gap(true, 2-step) vs h:", list(zip(h_list, [round(g,5) for g in gap2_true])),
           "-- should shrink as h grows (Lemma 5.2 ~ O(h^-0.5))")
+    e1f = fit_decay_exponent(h_list, gap1_true); e2f = fit_decay_exponent(h_list, gap2_true)
+    print(f"  fitted decay exponent 1-step = {e1f if e1f is None else round(e1f,4)} (predicted ~ -1.0)")
+    print(f"  fitted decay exponent 2-step = {e2f if e2f is None else round(e2f,4)} (predicted ~ -0.5)")
 
     # negative control: non-orthogonal init should NOT match the formula
     print("-- negative control: iid Gaussian (non-orthogonal) init --")
@@ -223,7 +241,7 @@ def claim3():
     print("Limit check eta=0:", three_layer_theory_L1(0, 0, 137), three_layer_theory_L2(0, 0, 137),
           "(both should equal 1+1/137 =", 1+1/137, ")")
     rng = np.random.default_rng(SEED+2)
-    h_list = [50, 100, 200]
+    h_list = [50, 100, 200, 400, 800]
     trials = {50: 400, 100: 200, 200: 80}
     print(f"{'h':>5} {'e1':>6} {'e2':>6} {'L1_th':>10} {'L1_sig(mc)':>12} {'L1_true(mc)':>12} {'L2_th':>10} {'L2_sig(mc)':>12} {'L2_true(mc)':>12}")
     gap1_true, gap2_true = [], []
@@ -238,6 +256,9 @@ def claim3():
         gap2_true.append(abs(L2_th - L2t.mean()))
     print("gap(true, 1-step) vs h:", list(zip(h_list, [round(g,5) for g in gap1_true])))
     print("gap(true, 2-step) vs h:", list(zip(h_list, [round(g,5) for g in gap2_true])))
+    e1f = fit_decay_exponent(h_list, gap1_true); e2f = fit_decay_exponent(h_list, gap2_true)
+    print(f"  fitted decay exponent 1-step = {e1f if e1f is None else round(e1f,4)} (predicted ~ -1.0)")
+    print(f"  fitted decay exponent 2-step = {e2f if e2f is None else round(e2f,4)} (predicted ~ -0.5)")
     return gap1_true, gap2_true
 
 

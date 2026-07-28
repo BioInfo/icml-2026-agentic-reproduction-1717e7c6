@@ -104,7 +104,10 @@ def claim1():
           "(both should equal 1+1/137 =", 1+1/137, ")")
     rng = np.random.default_rng(SEED+1)
     h_list = [50, 100, 200, 400, 800]
-    trials = {50: 400, 100: 200, 200: 80}
+    # Constant 80 for h >= 200: a trial count that decays with h would raise the
+    # Monte Carlo floor precisely where the gap is smallest and flatten the fitted
+    # decay exponent toward zero, which would read as the paper's Lemma 5.2 failing.
+    trials = {50: 400, 100: 200, 200: 80, 400: 80, 800: 80}
     print(f"{'h':>5} {'e1':>6} {'e2':>6} {'L1_th':>10} {'L1_sig(mc)':>12} {'L1_true(mc)':>12} {'L2_th':>10} {'L2_sig(mc)':>12} {'L2_true(mc)':>12}")
     gap1_true, gap2_true = [], []
     for h in h_list:
@@ -242,7 +245,10 @@ def claim3():
           "(both should equal 1+1/137 =", 1+1/137, ")")
     rng = np.random.default_rng(SEED+2)
     h_list = [50, 100, 200, 400, 800]
-    trials = {50: 400, 100: 200, 200: 80}
+    # Constant 80 for h >= 200: a trial count that decays with h would raise the
+    # Monte Carlo floor precisely where the gap is smallest and flatten the fitted
+    # decay exponent toward zero, which would read as the paper's Lemma 5.2 failing.
+    trials = {50: 400, 100: 200, 200: 80, 400: 80, 800: 80}
     print(f"{'h':>5} {'e1':>6} {'e2':>6} {'L1_th':>10} {'L1_sig(mc)':>12} {'L1_true(mc)':>12} {'L2_th':>10} {'L2_sig(mc)':>12} {'L2_true(mc)':>12}")
     gap1_true, gap2_true = [], []
     for h in h_list:

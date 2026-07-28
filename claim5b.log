@@ -1,0 +1,29 @@
+=== CLAIM 5b: the suppression factor the claim names, ||B||/||G|| ===
+-- two-layer: ||B||_2/||G||_2 vs bound 1/(sqrt(h)-1) --
+h=  50  ratio mean=0.12391 max=0.12396  bound=0.16472  holds=True
+h= 100  ratio mean=0.09091 max=0.09092  bound=0.11111  holds=True
+h= 200  ratio mean=0.06604 max=0.06604  bound=0.07609  holds=True
+h= 400  ratio mean=0.04762 max=0.04762  bound=0.05263  holds=True
+   decay exponent fit: -0.4600 (theory -0.5); all h hold: True
+
+-- three-layer: ||B||_2/||G||_2 vs bound 1/(sqrt(h)-1) --
+h=  50  ratio mean=0.14027 max=0.14555  bound=0.16472  holds=True
+h= 100  ratio mean=0.09930 max=0.10176  bound=0.11111  holds=True
+h= 200  ratio mean=0.07049 max=0.07101  bound=0.07609  holds=True
+h= 400  ratio mean=0.04993 max=0.05021  bound=0.05263  holds=True
+   decay exponent fit: -0.4965 (theory -0.5); all h hold: True
+
+-- negative control: the OCR-literal ||G-A||/||G|| on the same draws --
+h=  50  ratio mean=1.87616  bound=0.16472  holds=False
+h= 100  ratio mean=1.90910  bound=0.11111  holds=False
+h= 200  ratio mean=1.93396  bound=0.07609  holds=False
+h= 400  ratio mean=1.95238  bound=0.05263  holds=False
+   decay exponent fit: 0.0191 -- FLAT, does not decay with h at all.
+
+||B||/||G|| holds at every h, both architectures: True
+and decays at the theory exponent -0.5:            True
+negative control (literal form) is flat, not decaying: True
+
+So the suppression the claim describes is real and scales as stated; the
+audit.py claim-5 block's holds=False lines measure a mis-transcribed
+quantity that is constant in h, and are not a finding about the paper.

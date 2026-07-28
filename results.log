@@ -1,0 +1,64 @@
+
+=== CLAIM 1 (Theorem 5.3, two-layer) ===
+Limit check eta=0: 1.0072992700729928 1.0072992700729928 (both should equal 1+1/137 = 1.0072992700729928 )
+    h     e1     e2      L1_th   L1_sig(mc)  L1_true(mc)      L2_th   L2_sig(mc)  L2_true(mc)
+   50   25.0   15.0    0.98826      0.98887      0.98846    0.95708      0.95770      0.95807
+  100   50.0   30.0    0.99406      0.99402      0.99392    0.97827      0.97823      0.97833
+  200  100.0   60.0    0.99702      0.99704      0.99701    0.98907      0.98909      0.98911
+  400  200.0  120.0    0.99850      0.99855      0.99855    0.99452      0.99456      0.99457
+  800  400.0  240.0    0.99925      0.99925      0.99925    0.99725      0.99726      0.99726
+gap(true, 1-step) vs h: [(50, np.float64(0.0002)), (100, np.float64(0.00014)), (200, np.float64(0.0)), (400, np.float64(4e-05)), (800, np.float64(0.0))] -- should shrink as h grows (Lemma 5.2 ~ O(h^-1))
+gap(true, 2-step) vs h: [(50, np.float64(0.00098)), (100, np.float64(6e-05)), (200, np.float64(5e-05)), (400, np.float64(5e-05)), (800, np.float64(1e-05))] -- should shrink as h grows (Lemma 5.2 ~ O(h^-0.5))
+  fitted decay exponent 1-step = -1.5009 (predicted ~ -1.0)
+  fitted decay exponent 2-step = -1.5193 (predicted ~ -0.5)
+-- negative control: iid Gaussian (non-orthogonal) init --
+non-orthogonal: L1_th=0.99406 L1_mc(true)=0.99354 L2_th=0.97827 L2_mc(true)=0.97791
+
+=== CLAIM 2 (Corollary 5.4, two-layer optimal LR) ===
+alpha=0.50 h*=      None h_test=   1024.0  d2L1/dt2=+0.000000e+00 -> NOT local-min (paper: NOT local-min for all 0<alpha<=1.5)
+alpha=1.00 h*=18.45120003498818 h_test=   1024.0  d2L1/dt2=-7.199780e-15 -> NOT local-min (paper: NOT local-min for all 0<alpha<=1.5)
+alpha=1.25 h*=24.00855641607503 h_test=   1024.0  d2L1/dt2=-1.172413e-13 -> NOT local-min (paper: NOT local-min for all 0<alpha<=1.5)  |  d2L2/dt2=+7.600034e-11 -> local-min (paper: IS local-min for 1<alpha<=1.5, h>max(h*,256))
+alpha=1.50 h*=74.09708654611816 h_test=   1024.0  d2L1/dt2=-3.641530e-12 -> NOT local-min (paper: NOT local-min for all 0<alpha<=1.5)  |  d2L2/dt2=+3.691412e-10 -> local-min (paper: IS local-min for 1<alpha<=1.5, h>max(h*,256))
+
+=== CLAIM 3 (Theorem 5.5, three-layer) ===
+Limit check eta=0: 1.0072992700729928 1.0072992700729928 (both should equal 1+1/137 = 1.0072992700729928 )
+    h     e1     e2      L1_th   L1_sig(mc)  L1_true(mc)      L2_th   L2_sig(mc)  L2_true(mc)
+   50   3.54   2.12    0.80665      0.80715      0.80838    0.57468      0.57547      0.61257
+  100   5.00   3.00    0.85643      0.85566      0.85698    0.67932      0.67814      0.70085
+  200   7.07   4.24    0.89507      0.89522      0.89609    0.76338      0.76359      0.77638
+  400  10.00   6.00    0.92410      0.92369      0.92423    0.82779      0.82713      0.83416
+  800  14.14   8.49    0.94548      0.94594      0.94622    0.87578      0.87651      0.88018
+gap(true, 1-step) vs h: [(50, np.float64(0.00173)), (100, np.float64(0.00055)), (200, np.float64(0.00102)), (400, np.float64(0.00013)), (800, np.float64(0.00074))]
+gap(true, 2-step) vs h: [(50, np.float64(0.03789)), (100, np.float64(0.02153)), (200, np.float64(0.01299)), (400, np.float64(0.00638)), (800, np.float64(0.0044))]
+  fitted decay exponent 1-step = -0.4549 (predicted ~ -1.0)
+  fitted decay exponent 2-step = -0.797 (predicted ~ -0.5)
+
+=== CLAIM 4 (Corollary 5.6, three-layer optimal LR) ===
+alpha=0.300 h*=16.40365815161828 h_test=     65.6  d2L1/dt2=-1.681600e-05 -> NOT local-min (paper: NOT local-min for all 0<alpha<1)  |  d2L2/dt2=+8.444985e-03 -> local-min (paper: IS local-min for 0<alpha<=2/3, h>h*)
+alpha=0.500 h*=73.70722925455463 h_test=    294.8  d2L1/dt2=-3.121612e-07 -> NOT local-min (paper: NOT local-min for all 0<alpha<1)  |  d2L2/dt2=+1.586306e-03 -> local-min (paper: IS local-min for 0<alpha<=2/3, h>h*)
+alpha=0.667 h*=      None h_test=   1024.0  d2L1/dt2=-4.127386e-08 -> NOT local-min (paper: NOT local-min for all 0<alpha<1)  |  d2L2/dt2=-5.323896e-03 -> NOT local-min (paper: IS local-min for 0<alpha<=2/3, h>h*)
+alpha=0.900 h*=      None h_test=   1024.0  d2L1/dt2=-9.573991e-07 -> NOT local-min (paper: NOT local-min for all 0<alpha<1)
+
+=== CLAIM 5 (Proposition 5.1, gradient decomposition) ===
+-- algebraic identity G = B - A (two-layer), should hold to float precision --
+max|G1-(B1-A1)| = 0.0  max|G2-(B2-A2)| = 0.0
+-- two-layer: ||G-A||/||G|| vs bound 1/(sqrt(h)-1), eta at critical scale c*h^1.5 --
+h=  50 c= 0.1 eta=     35.4  ratio mean=1.98510 max=1.99065  bound=0.16472  holds=False
+h=  50 c= 1.0 eta=    353.6  ratio mean=1.98472 max=1.98928  bound=0.16472  holds=False
+h= 100 c= 0.1 eta=    100.0  ratio mean=1.99265 max=1.99425  bound=0.11111  holds=False
+h= 100 c= 1.0 eta=   1000.0  ratio mean=1.99273 max=1.99438  bound=0.11111  holds=False
+h= 200 c= 0.1 eta=    282.8  ratio mean=1.99622 max=1.99701  bound=0.07609  holds=False
+h= 200 c= 1.0 eta=   2828.4  ratio mean=1.99617 max=1.99674  bound=0.07609  holds=False
+h= 400 c= 0.1 eta=    800.0  ratio mean=1.99809 max=1.99837  bound=0.05263  holds=False
+h= 400 c= 1.0 eta=   8000.0  ratio mean=1.99815 max=1.99839  bound=0.05263  holds=False
+-- three-layer: ||G-A||/||G|| vs bound 1/(sqrt(h)-1), eta at critical scale c*h --
+h=  50 c= 0.1 eta=      5.0  ratio mean=1.98450 max=2.02055  bound=0.16472  holds=False
+h=  50 c= 1.0 eta=     50.0  ratio mean=1.98400 max=2.02186  bound=0.16472  holds=False
+h= 100 c= 0.1 eta=     10.0  ratio mean=1.99302 max=2.01513  bound=0.11111  holds=False
+h= 100 c= 1.0 eta=    100.0  ratio mean=1.99112 max=2.01305  bound=0.11111  holds=False
+h= 200 c= 0.1 eta=     20.0  ratio mean=1.99702 max=2.00785  bound=0.07609  holds=False
+h= 200 c= 1.0 eta=    200.0  ratio mean=1.99732 max=2.00436  bound=0.07609  holds=False
+h= 400 c= 0.1 eta=     40.0  ratio mean=1.99759 max=2.00263  bound=0.05263  holds=False
+h= 400 c= 1.0 eta=    400.0  ratio mean=1.99896 max=2.00459  bound=0.05263  holds=False
+
+DONE

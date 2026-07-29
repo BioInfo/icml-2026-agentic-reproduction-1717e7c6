@@ -244,11 +244,14 @@ def claim3():
     print("Limit check eta=0:", three_layer_theory_L1(0, 0, 137), three_layer_theory_L2(0, 0, 137),
           "(both should equal 1+1/137 =", 1+1/137, ")")
     rng = np.random.default_rng(SEED+2)
-    h_list = [50, 100, 200, 400, 800]
+    h_list = [50, 100, 200, 400, 800, 1600]
     # Constant 80 for h >= 200: a trial count that decays with h would raise the
     # Monte Carlo floor precisely where the gap is smallest and flatten the fitted
     # decay exponent toward zero, which would read as the paper's Lemma 5.2 failing.
-    trials = {50: 400, 100: 200, 200: 80, 400: 80, 800: 80}
+    # Width sweep dropped from 7 to 6 (1600 ceiling) on 2026-07-29: three_layer_simulate
+    # draws two h x h Gaussians + an h x h @ h x h matmul per trial, so cost grows as h^3,
+    # and h=3200 was projected at ~64x the h=800 leg — infeasible in the available window.
+    trials = {50: 400, 100: 200, 200: 80, 400: 80, 800: 80, 1600: 80}
     print(f"{'h':>5} {'e1':>6} {'e2':>6} {'L1_th':>10} {'L1_sig(mc)':>12} {'L1_true(mc)':>12} {'L2_th':>10} {'L2_sig(mc)':>12} {'L2_true(mc)':>12}")
     gap1_true, gap2_true = [], []
     for h in h_list:
@@ -265,7 +268,7 @@ def claim3():
     e1f = fit_decay_exponent(h_list, gap1_true); e2f = fit_decay_exponent(h_list, gap2_true)
     print(f"  fitted decay exponent 1-step = {e1f if e1f is None else round(e1f,4)} (predicted ~ -1.0)")
     print(f"  fitted decay exponent 2-step = {e2f if e2f is None else round(e2f,4)} (predicted ~ -0.5)")
-    return gap1_true, gap2_true
+    return gap1_true, gap2_true, e1f, e2f
 
 
 # ---------------------------------------------------------------------------

@@ -29,6 +29,37 @@ for m in re.finditer(r"=== (CLAIM \d+)[^=]*===(.*?)(?==== CLAIM|\Z)", res, re.S)
                        f"final={float(vals[-1]):.3g}")
     for a in re.findall(r"alpha=([\d.]+).*?d2L1/dt2=([-+\de.]+)", body):
         out.append(f"- alpha={a[0]}: d2L1/dt2={a[1]}")
+    # CLAIM 3's fitted decay exponents, recorded alongside its gaps.
+    if name == "CLAIM 3":
+        for line in body.splitlines():
+            mm = re.search(r"fitted decay exponent (\d)-step\s*=\s*(-?[\d.]+|None)", line)
+            if mm:
+                step, val = mm.group(1), mm.group(2)
+                pred = "-1.0" if step == "1" else "-0.5"
+                out.append(f"- fitted decay exponent {step}-step = {val} (predicted ~ {pred})")
+        # Whether each gap series actually decreases at every step. A fitted slope over a
+        # series that rises somewhere is a slope through Monte Carlo noise, not a decay law,
+        # so record the monotonicity and the worst upward step next to the slope rather than
+        # letting the slope be read on its own.
+        for step in ("1", "2"):
+            mm = re.search(rf"gap\(true, {step}-step\) vs h: \[(.*?)\]\n", body, re.S)
+            if not mm:
+                continue
+            pts = re.findall(r"\((\d+),\s*np\.float64\(([\deE.+-]+)\)\)", mm.group(1))
+            if len(pts) < 2:
+                continue
+            hs = [int(p[0]) for p in pts]
+            gs = [float(p[1]) for p in pts]
+            rises = [(hs[i], hs[i + 1], gs[i + 1] / gs[i])
+                     for i in range(len(gs) - 1) if gs[i + 1] > gs[i]]
+            if rises:
+                h0, h1, r = max(rises, key=lambda x: x[2])
+                out.append(f"- {step}-step gap is NOT monotone: {len(rises)} of {len(gs)-1} steps "
+                           f"rise, worst h={h0} to h={h1} by {r:.2f}x, so the fitted slope above "
+                           f"is a fit through the Monte Carlo floor rather than a decay law")
+            else:
+                out.append(f"- {step}-step gap decreases at every step "
+                           f"({len(gs)} widths, {gs[0]/gs[-1]:.0f}x total)")
     out.append("")
 
 # Claim 5's fitted decay exponents are the headline scale-sensitive number.

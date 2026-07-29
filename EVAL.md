@@ -14,9 +14,13 @@ Layer-wise learning-rate dynamics, anchored claims C1-C5. Numbers only.
 - alpha=1.50: d2L1/dt2=-3.641530e-12
 
 ## CLAIM 3
-- widths swept: 50, 100, 200, 400, 800  (n=5)
-- gap(1-step) worst=0.00173 final=0.00074
-- gap(2-step) worst=0.0379 final=0.0044
+- widths swept: 50, 100, 200, 400, 800, 1600  (n=6)
+- gap(1-step) worst=0.00173 final=8e-05
+- gap(2-step) worst=0.0379 final=0.00181
+- fitted decay exponent 1-step = -0.6789 (predicted ~ -1.0)
+- fitted decay exponent 2-step = -0.8532 (predicted ~ -0.5)
+- 1-step gap is NOT monotone: 2 of 5 steps rise, worst h=400 to h=800 by 5.69x, so the fitted slope above is a fit through the Monte Carlo floor rather than a decay law
+- 2-step gap decreases at every step (6 widths, 21x total)
 
 ## CLAIM 4
 - alpha=0.300: d2L1/dt2=-1.681600e-05
@@ -37,4 +41,4 @@ Layer-wise learning-rate dynamics, anchored claims C1-C5. Numbers only.
 
 - paper: arXiv 2606.00340, anchored claims in `CLAIMS.txt`
 - instrument: `audit.py` + `claim5b.py`, numpy/scipy, CPU only
-- results.log 5915 bytes, claim5b.log 1587 bytes
+- results.log 6066 bytes, claim5b.log 1587 bytes

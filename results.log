@@ -28,10 +28,11 @@ Limit check eta=0: 1.0072992700729928 1.0072992700729928 (both should equal 1+1/
   200   7.07   4.24    0.89507      0.89522      0.89609    0.76338      0.76359      0.77638
   400  10.00   6.00    0.92410      0.92369      0.92423    0.82779      0.82713      0.83416
   800  14.14   8.49    0.94548      0.94594      0.94622    0.87578      0.87651      0.88018
-gap(true, 1-step) vs h: [(50, np.float64(0.00173)), (100, np.float64(0.00055)), (200, np.float64(0.00102)), (400, np.float64(0.00013)), (800, np.float64(0.00074))]
-gap(true, 2-step) vs h: [(50, np.float64(0.03789)), (100, np.float64(0.02153)), (200, np.float64(0.01299)), (400, np.float64(0.00638)), (800, np.float64(0.0044))]
-  fitted decay exponent 1-step = -0.4549 (predicted ~ -1.0)
-  fitted decay exponent 2-step = -0.797 (predicted ~ -0.5)
+ 1600  20.00  12.00    0.96103      0.96095      0.96111    0.91094      0.91081      0.91275
+gap(true, 1-step) vs h: [(50, np.float64(0.00173)), (100, np.float64(0.00055)), (200, np.float64(0.00102)), (400, np.float64(0.00013)), (800, np.float64(0.00074)), (1600, np.float64(8e-05))]
+gap(true, 2-step) vs h: [(50, np.float64(0.03789)), (100, np.float64(0.02153)), (200, np.float64(0.01299)), (400, np.float64(0.00638)), (800, np.float64(0.0044)), (1600, np.float64(0.00181))]
+  fitted decay exponent 1-step = -0.6789 (predicted ~ -1.0)
+  fitted decay exponent 2-step = -0.8532 (predicted ~ -0.5)
 
 === CLAIM 4 (Corollary 5.6, three-layer optimal LR) ===
 alpha=0.300 h*=16.40365815161828 h_test=     65.6  d2L1/dt2=-1.681600e-05 -> NOT local-min (paper: NOT local-min for all 0<alpha<1)  |  d2L2/dt2=+8.444985e-03 -> local-min (paper: IS local-min for 0<alpha<=2/3, h>h*)

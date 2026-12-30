@@ -35,3 +35,7 @@ because a node that graded itself could pass off a change of scale as a reproduc
 
 Children make the check bigger: wider `h`, more Monte Carlo draws, and more `alpha` values. Some
 claims can't be confirmed without that.
+
+## License
+
+MIT
